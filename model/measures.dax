@@ -1,0 +1,193 @@
+// Query-scoped copies of the measures in the Olist report.
+// Run against the original semantic model in DAX query view.
+DEFINE
+    MEASURE 'Key Measures'[Total Revenue] =
+        CALCULATE(
+            SUM(OrderItems[price]),
+            NOT Orders[order_status] IN {"canceled", "unavailable"}
+        )
+
+    MEASURE 'Key Measures'[Total Orders] =
+        CALCULATE(
+            DISTINCTCOUNT(Orders[order_id]),
+            NOT Orders[order_status] IN {"canceled", "unavailable"}
+        )
+
+    MEASURE 'Key Measures'[Total Customers] =
+        CALCULATE(
+            DISTINCTCOUNT(Customers[customer_unique_id]),
+            NOT Orders[order_status] IN {"canceled", "unavailable"}
+        )
+
+    MEASURE 'Key Measures'[Avg Order Value] =
+        DIVIDE([Total Revenue], [Total Orders])
+
+    MEASURE 'Key Measures'[Revenue LY] =
+        VAR maxDate = CALCULATE(MAX(Orders[PurchaseDate]), ALL(Orders))
+        VAR thisPeriod = FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= maxDate)
+        RETURN CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(thisPeriod))
+
+    MEASURE 'Key Measures'[Revenue YoY %] =
+        DIVIDE([Total Revenue] - [Revenue LY], [Revenue LY])
+
+    MEASURE 'Key Measures'[Revenue PM] =
+        CALCULATE([Total Revenue], DATEADD('Calendar'[Date], -1, MONTH))
+
+    MEASURE 'Key Measures'[Revenue MoM %] =
+        DIVIDE([Total Revenue] - [Revenue PM], [Revenue PM])
+
+    MEASURE 'Key Measures'[Revenue YTD] =
+        TOTALYTD([Total Revenue], 'Calendar'[Date])
+
+    MEASURE 'Key Measures'[Revenue Rolling 90D] =
+        CALCULATE([Total Revenue], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -90, DAY))
+
+    MEASURE 'Key Measures'[Active Customers 90D] =
+        CALCULATE([Total Customers], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -90, DAY))
+
+    MEASURE 'Key Measures'[Late Orders] =
+        CALCULATE(COUNTROWS(Orders), Orders[IsLate] = 1)
+
+    MEASURE 'Key Measures'[Late %] =
+        AVERAGE(Orders[IsLate])
+
+    MEASURE 'Key Measures'[On-Time %] =
+        VAR l = [Late %]
+        RETURN IF(ISBLANK(l), BLANK(), 1 - l)
+
+    MEASURE 'Key Measures'[Avg Delivery Days] =
+        AVERAGE(Orders[DeliveryDays])
+
+    MEASURE 'Key Measures'[Orders Delivered] =
+        CALCULATE(COUNTROWS(Orders), Orders[order_status] = "delivered", USERELATIONSHIP('Calendar'[Date], Orders[DeliveredDate]))
+
+    MEASURE 'Key Measures'[Avg Review Score] =
+        AVERAGE(Reviews[review_score])
+
+    MEASURE 'Key Measures'[Low Review %] =
+        DIVIDE(CALCULATE(COUNTROWS(Reviews), Reviews[review_score] <= 2), COUNTROWS(Reviews))
+
+    MEASURE 'Key Measures'[Repeat Customers] =
+        VAR t = SUMMARIZE(Orders, Customers[customer_unique_id],
+            "OrdersN", CALCULATE(COUNTROWS(Orders), NOT Orders[order_status] IN {"canceled", "unavailable"}))
+        RETURN COUNTROWS(FILTER(t, [OrdersN] > 1))
+
+    MEASURE 'Key Measures'[Repeat Rate %] =
+        DIVIDE([Repeat Customers], [Total Customers])
+
+    MEASURE 'Key Measures'[Segment Customers] =
+        COUNTROWS(CustomerSummary)
+
+    MEASURE 'Key Measures'[At Risk Customers] =
+        CALCULATE(COUNTROWS(CustomerSummary), CustomerSummary[Segment] = "At Risk")
+
+    MEASURE 'Key Measures'[Revenue at Risk] =
+        CALCULATE(SUM(CustomerSummary[Monetary]), CustomerSummary[Segment] = "At Risk")
+
+    MEASURE 'Key Measures'[Cohort Retention %] =
+        VAR k = SELECTEDVALUE(MonthOffset[Offset])
+        VAR cm = MAX(CustomerSummary[CohortMonth])
+        VAR target = EDATE(cm, k)
+        VAR maxDate = CALCULATE(MAX(Orders[PurchaseDate]), ALL(Orders))
+        VAR retained =
+            CALCULATE(
+                DISTINCTCOUNT(Customers[customer_unique_id]),
+                FILTER(
+                    ALL(Orders[PurchaseDate]),
+                    YEAR(Orders[PurchaseDate]) = YEAR(target)
+                        && MONTH(Orders[PurchaseDate]) = MONTH(target)
+                )
+            )
+        RETURN
+        IF(
+            ISBLANK(k) || target > maxDate,
+            BLANK(),
+            DIVIDE(retained, COUNTROWS(CustomerSummary))
+        )
+
+    MEASURE 'Key Measures'[Repeat Rate (First Orders)] =
+        VAR cutoff = EDATE(CALCULATE(MAX(Orders[PurchaseDate]), ALL(Orders)), -12)
+        RETURN
+        CALCULATE(
+            AVERAGE(Orders[CustomerRepeated]),
+            Orders[IsFirstOrder] = 1,
+            Orders[PurchaseDate] <= cutoff
+        )
+
+    MEASURE 'Win-back Rate'[Win-back Rate Value] =
+        SELECTEDVALUE('Win-back Rate'[Win-back Rate], 0.1)
+
+    MEASURE 'Key Measures'[Customers Won Back] =
+        [At Risk Customers] * [Win-back Rate Value]
+
+    MEASURE 'Key Measures'[Revenue Recovered] =
+        [Revenue at Risk] * [Win-back Rate Value]
+
+    MEASURE 'Key Measures'[Orders LY] =
+        VAR maxDate = CALCULATE(MAX(Orders[PurchaseDate]), ALL(Orders))
+        VAR thisPeriod = FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= maxDate)
+        RETURN CALCULATE([Total Orders], SAMEPERIODLASTYEAR(thisPeriod))
+
+    MEASURE 'Key Measures'[Orders YoY %] =
+        DIVIDE([Total Orders] - [Orders LY], [Orders LY])
+
+    MEASURE 'Key Measures'[Segment Revenue] =
+        SUM(CustomerSummary[Monetary])
+
+    MEASURE 'Key Measures'[Funnel Customers] =
+        VAR n = SELECTEDVALUE(FunnelStages[StageNo])
+        RETURN COUNTROWS(FILTER(CustomerSummary, CustomerSummary[Frequency] >= n))
+
+    MEASURE 'Key Measures'[First Orders] =
+        CALCULATE(COUNTROWS(Orders), Orders[IsFirstOrder] = 1)
+
+    MEASURE 'Key Measures'[Seller Items] =
+        COUNTROWS(OrderItems)
+
+    MEASURE 'Key Measures'[Seller Late %] =
+        AVERAGEX(OrderItems, RELATED(Orders[IsLate]))
+
+    MEASURE 'Key Measures'[Revenue per Customer] =
+        DIVIDE([Total Revenue], [Total Customers])
+
+    MEASURE 'Key Measures'[Orders per Customer] =
+        DIVIDE([Total Orders], [Total Customers])
+
+    MEASURE 'Key Measures'[Data As Of] =
+        "Data up to " & FORMAT(CALCULATE(MAX(Orders[PurchaseDate]), ALL(Orders)), "dd mmm yyyy")
+
+    MEASURE 'Table1'[Selected Year] =
+        SELECTEDVALUE('Calendar'[Year])
+
+    MEASURE 'Table1'[Revenue Growth Text] =
+        VAR y = SELECTEDVALUE('Calendar'[Year])
+        VAR g = [Revenue YoY %]
+        RETURN
+        IF(
+            ISBLANK(y) || ISBLANK(g),
+            "Select one year to see growth",
+            FORMAT(g, "+0.0%;-0.0%") & " vs " & (y - 1)
+        )
+
+    MEASURE 'Key Measures'[Handover Missed %] =
+        AVERAGEX(FILTER(OrderItems, NOT ISBLANK(OrderItems[HandoverGapDays])), IF(OrderItems[HandoverGapDays] > 0, 1, 0))
+
+    MEASURE 'Key Measures'[Avg Days Over Deadline] =
+        CALCULATE(AVERAGE(OrderItems[HandoverGapDays]), OrderItems[HandoverGapDays] > 0)
+
+    MEASURE 'Key Measures'[Handover Orders] =
+        CALCULATE(COUNTROWS(OrderItems), NOT ISBLANK(OrderItems[HandoverGapDays]))
+
+    MEASURE 'Key Measures'[Handover Missed % (1500+)] =
+        IF([Handover Orders] >= 1500, [Handover Missed %])
+
+EVALUATE
+    ROW(
+        "Item revenue", [Total Revenue],
+        "Orders", [Total Orders],
+        "Customers", [Total Customers],
+        "On-time share", [On-Time %],
+        "Repeat share", [Repeat Rate %],
+        "At-risk customers", [At Risk Customers],
+        "At-risk historical spend", [Revenue at Risk]
+    )

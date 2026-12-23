@@ -1,0 +1,12 @@
+FromTableName,FromColumnName,ToTableName,ToColumnName,IsActive,Cardinality,CrossFilteringBehavior
+Customers,customer_id,Orders,customer_id,1,1:1,Both
+OrderItems,order_id,Orders,order_id,1,M:1,Single
+Payments,order_id,Orders,order_id,1,M:1,Single
+Reviews,order_id,Orders,order_id,1,M:1,Single
+OrderItems,product_id,Products,product_id,1,M:1,Single
+OrderItems,seller_id,Sellers,seller_id,1,M:1,Single
+Products,product_category_name,CategoryTranslation,product_category_name,1,M:1,Single
+Orders,PurchaseDate,Calendar,Date,1,M:1,Single
+Orders,DeliveredDate,Calendar,Date,0,M:1,Single
+Customers,customer_unique_id,CustomerSummary,customer_unique_id,1,M:1,Both
+Customers,customer_state,StateNames,customer_state,1,M:1,Single
