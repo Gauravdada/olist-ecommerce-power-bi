@@ -1,0 +1,6 @@
+delay_group,eligible_first_orders,repeat_flags,repeat_pct,all_order_reviews,avg_review_all_orders
+1. On time,272615,37853,13.8851,369030,4.5118
+2. Late 1-3 days,6163,558,9.0540,7867,3.2688
+3. Late 4-7 days,3559,197,5.5353,4502,2.3761
+4. Late 8+ days,3215,162,5.0389,4122,1.8253
+Not delivered,4835,108,2.2337,3784,1.9305

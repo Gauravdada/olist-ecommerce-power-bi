@@ -1,0 +1,2 @@
+pbixray==0.15.6
+pandas==2.2.3
