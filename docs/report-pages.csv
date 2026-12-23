@@ -1,0 +1,56 @@
+page_number,page_name,visual,fields
+1,Sandbox,pivotTable,Calendar.Year | Key Measures.Total Revenue | Key Measures.Total Orders | Key Measures.On-Time % | Key Measures.Avg Review Score | Key Measures.Repeat Rate %
+2,Page 1,barChart,CustomerSummary.Segment | Key Measures.Segment Customers
+2,Page 1,card,Key Measures.Revenue at Risk
+2,Page 1,card,Key Measures.At Risk Customers
+3,Cohort Matrix,pivotTable,CustomerSummary.CohortMonth | MonthOffset.Offset | Key Measures.Cohort Retention %
+4,Page 2,tableEx,Orders.DelayBucket | Key Measures.Total Orders | Key Measures.Avg Review Score | Key Measures.Repeat Rate (First Orders)
+5,what if slider,slicer,Win-back Rate.Win-back Rate
+5,what if slider,card,Key Measures.Customers Won Back
+5,what if slider,card,Key Measures.Revenue Recovered
+5,what if slider,barChart,Key Measures.At Risk Customers | Orders.FirstCategory
+5,what if slider,card,Key Measures.At Risk Customers
+6,Executive Summary,slicer,Calendar.Year
+6,Executive Summary,slicer,StateNames.State Name
+6,Executive Summary,card,Key Measures.Total Revenue
+6,Executive Summary,card,Key Measures.Repeat Rate %
+6,Executive Summary,card,Key Measures.On-Time %
+6,Executive Summary,card,Key Measures.Total Customers
+6,Executive Summary,card,Key Measures.Total Orders
+6,Executive Summary,card,Key Measures.Revenue at Risk
+6,Executive Summary,clusteredColumnChart,Calendar.Year | Key Measures.Total Orders
+7,order by Year,clusteredColumnChart,Calendar.Year | Key Measures.Total Orders
+8,Line Chart,lineChart,Key Measures.Total Revenue | Key Measures.Revenue LY | Calendar.Month
+8,Line Chart,slicer,Calendar.Year
+9,Page 5,lineClusteredColumnComboChart,Calendar.Year | Key Measures.Total Revenue | Key Measures.Revenue LY | Key Measures.Revenue YoY %
+9,Page 5,lineClusteredColumnComboChart,Calendar.Year | Key Measures.Total Orders | Key Measures.Orders YoY % | Key Measures.Orders LY
+10,Page 6,scatterChart,StateNames.State Name | Key Measures.Late % | Key Measures.Avg Review Score | Key Measures.Total Revenue
+11,DashBoard,slicer,Calendar.Year
+11,DashBoard,slicer,StateNames.State Name
+11,DashBoard,slicer,Win-back Rate.Win-back Rate
+11,DashBoard,textbox,
+11,DashBoard,card,Key Measures.Total Revenue
+11,DashBoard,lineClusteredColumnComboChart,Calendar.Year | Key Measures.Total Revenue | Key Measures.Revenue LY | Key Measures.Revenue YoY %
+11,DashBoard,card,Key Measures.Total Orders
+11,DashBoard,card,Key Measures.Total Customers
+11,DashBoard,card,Key Measures.On-Time %
+11,DashBoard,card,Key Measures.Repeat Rate %
+11,DashBoard,card,Key Measures.Revenue at Risk
+11,DashBoard,lineClusteredColumnComboChart,Orders.DelayBucket | Key Measures.Repeat Rate (First Orders) | Key Measures.Avg Review Score
+11,DashBoard,card,Key Measures.Revenue Recovered
+11,DashBoard,card,Key Measures.Customers Won Back
+11,DashBoard,lineClusteredColumnComboChart,Sellers.seller_city | Key Measures.Avg Days Over Deadline | Key Measures.Handover Missed % (1500+)
+11,DashBoard,columnChart,Sellers.seller_city | Key Measures.Total Revenue
+11,DashBoard,pieChart,CustomerSummary.Segment | Key Measures.Segment Revenue
+11,DashBoard,clusteredBarChart,OrderItems.ItemCategory | Key Measures.Total Revenue
+12,Page 4,funnel,FunnelStages.Stage | Key Measures.Funnel Customers
+12,Page 4,columnChart,Orders.DelayBucket | Key Measures.First Orders
+13,Page 8,columnChart,Orders.FirstCategory | Key Measures.Repeat Rate %
+14,First late delivery,lineClusteredColumnComboChart,Orders.DelayBucket | Key Measures.Repeat Rate (First Orders) | Key Measures.Avg Review Score
+15,Revenue vs R last year,lineChart,Calendar.Month | Key Measures.Total Revenue | Key Measures.Revenue LY
+16,Tree Map,pieChart,CustomerSummary.Segment | Key Measures.Segment Revenue
+17,Repeat Rate per year,lineChart,Calendar.Year | Key Measures.Repeat Rate %
+18,Repeat rate first order,barChart,Orders.FirstCategory | Key Measures.Repeat Rate (First Orders)
+19,seller late,lineClusteredColumnComboChart,Sellers.seller_city | Key Measures.Avg Days Over Deadline | Key Measures.Handover Missed % (1500+)
+20,Total Revenue by city,columnChart,Sellers.seller_city | Key Measures.Total Revenue
+21,Page 3,clusteredBarChart,OrderItems.ItemCategory | Key Measures.Total Revenue
