@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 635" width="1200" height="635" role="img" aria-labelledby="title desc"><title id="title">Olist sales and delivery analysis</title><desc id="desc">Item revenue grew across the period. Repeat purchases were less common for first orders delivered eight or more days late than for on-time first orders.</desc>
+<rect x="0" y="0" width="1200" height="635" rx="0" fill="#f5f8fa"/>
+<rect x="0" y="0" width="1200" height="197" rx="0" fill="#112e42"/>
+<text x="40" y="45" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#5be3c1">OLIST     /     SALES &amp; OPERATIONS</text>
+<text x="1160" y="45" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#d7e3ec">01 JAN 2018   –   13 DEC 2026</text>
+<rect x="40" y="69" width="1120" height="1" rx="0" fill="#3c5362"/>
+<text x="40" y="114" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#cee1e9">Item revenue</text>
+<text x="40" y="161" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="37" font-weight="700" fill="white">66.01M</text>
+<text x="280" y="114" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#cee1e9">Orders</text>
+<text x="280" y="161" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="37" font-weight="700" fill="white">400,872</text>
+<text x="510" y="114" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#cee1e9">Unique customers</text>
+<text x="510" y="161" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="37" font-weight="700" fill="white">346,074</text>
+<text x="762" y="114" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#cee1e9">On-time delivery</text>
+<text x="762" y="161" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="37" font-weight="700" fill="white">95.72%</text>
+<text x="995" y="114" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#cee1e9">Repeat buyers</text>
+<text x="995" y="161" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="37" font-weight="700" fill="white">12.78%</text>
+<rect x="40" y="231" width="1" height="1" rx="0" fill="white"/>
+<text x="40" y="254" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#112e42">Annual item revenue</text>
+<text x="40" y="284" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#506775">Millions in model currency units</text>
+<text x="637" y="254" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#112e42">Repeat rate by first delivery</text>
+<text x="637" y="284" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" fill="#506775">First orders placed by 13 December 2025</text>
+<rect x="600" y="230" width="1" height="320" rx="0" fill="#d8e0e5"/>
+<rect x="43" y="469.728075396" width="42" height="41.271924604" rx="3" fill="#117c78"/>
+<text x="64" y="458.728075396" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">2.73</text>
+<text x="64" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2018</text>
+<rect x="102" y="454.744363063" width="42" height="56.255636937000006" rx="3" fill="#117c78"/>
+<text x="123" y="443.744363063" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">3.73</text>
+<text x="123" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2019</text>
+<rect x="161" y="423.372884074" width="42" height="87.627115926" rx="3" fill="#117c78"/>
+<text x="182" y="412.372884074" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">5.80</text>
+<text x="182" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2020</text>
+<rect x="220" y="409.948970031" width="42" height="101.05102996900001" rx="3" fill="#117c78"/>
+<text x="241" y="398.948970031" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">6.69</text>
+<text x="241" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2021</text>
+<rect x="279" y="405.242947066" width="42" height="105.757052934" rx="3" fill="#117c78"/>
+<text x="300" y="394.242947066" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">7.00</text>
+<text x="300" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2022</text>
+<rect x="338" y="388.52555662099996" width="42" height="122.47444337900001" rx="3" fill="#117c78"/>
+<text x="359" y="377.52555662099996" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">8.11</text>
+<text x="359" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2023</text>
+<rect x="397" y="368.76815595799997" width="42" height="142.231844042" rx="3" fill="#117c78"/>
+<text x="418" y="357.76815595799997" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">9.42</text>
+<text x="418" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2024</text>
+<rect x="456" y="345.420333618" width="42" height="165.579666382" rx="3" fill="#117c78"/>
+<text x="477" y="334.420333618" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">10.97</text>
+<text x="477" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2025</text>
+<rect x="515" y="336.549203663" width="42" height="174.45079633699999" rx="3" fill="#7396ab"/>
+<text x="536" y="325.549203663" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" fill="#112e42">11.55</text>
+<text x="536" y="539" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="400" fill="#506775">2026*</text>
+<rect x="40" y="511" width="532" height="1" rx="0" fill="#c8d5dc"/>
+<text x="637" y="343" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#112e42">On time</text>
+<rect x="788" y="323" width="282" height="26" rx="4" fill="#e9f1f4"/>
+<rect x="788" y="323" width="261.03988" height="26" rx="4" fill="#117c78"/>
+<text x="1160" y="343" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#112e42">13.89%</text>
+<text x="637" y="399" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#112e42">1–3 days late</text>
+<rect x="788" y="379" width="282" height="26" rx="4" fill="#e9f1f4"/>
+<rect x="788" y="379" width="170.2152" height="26" rx="4" fill="#c25731"/>
+<text x="1160" y="399" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#112e42">9.05%</text>
+<text x="637" y="455" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#112e42">4–7 days late</text>
+<rect x="788" y="435" width="282" height="26" rx="4" fill="#e9f1f4"/>
+<rect x="788" y="435" width="104.06364" height="26" rx="4" fill="#c25731"/>
+<text x="1160" y="455" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#112e42">5.54%</text>
+<text x="637" y="511" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#112e42">8+ days late</text>
+<rect x="788" y="491" width="282" height="26" rx="4" fill="#e9f1f4"/>
+<rect x="788" y="491" width="94.73132000000001" height="26" rx="4" fill="#c25731"/>
+<text x="1160" y="511" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#112e42">5.04%</text>
+<rect x="40" y="568" width="1120" height="1" rx="0" fill="#cddbe2"/>
+<text x="40" y="606" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#506775">* 2026 covers purchases through 13 December.</text>
+<text x="637" y="606" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" fill="#506775">Repeat rate uses each group’s eligible first-order rows.</text>
+</svg>
